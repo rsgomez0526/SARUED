@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Portafolio personal para compartir proyectos, progreso, novedades y formas de apoyo.">
     <title>SARUED · Portafolio de creador</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Ctext x='32' y='46' font-family='monospace' font-size='38' font-weight='700' fill='%2360a5fa' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
     <script>document.documentElement.classList.add('js');</script>
     <style>
       :root {
@@ -294,8 +295,8 @@
 
       .js .reveal, .js .reveal-left, .js .reveal-right, .js .reveal-up { opacity: 0; transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); will-change: opacity, transform; }
       .js .reveal { transform: translate3d(0, 1.5rem, 0); }
-      .js .reveal-left { transform: translate3d(-1.75rem, 0, 0); }
-      .js .reveal-right { transform: translate3d(1.75rem, 0, 0); }
+      .js .reveal-left { transform: translate3d(-1rem, 0, 0); }
+      .js .reveal-right { transform: translate3d(1rem, 0, 0); }
       .js .reveal-up { transform: translate3d(0, 1.5rem, 0); }
       .js .reveal.is-visible, .js .reveal-left.is-visible, .js .reveal-right.is-visible, .js .reveal-up.is-visible { opacity: 1; transform: none; }
       .slide-hover { transition: transform 0.25s var(-- easing, cubic-bezier(0.4, 0, 0.2, 1)), border-color 0.25s ease, box-shadow 0.25s ease; }
@@ -758,6 +759,7 @@
             element.style.transitionDelay = `${index * 0.08}s`;
             element.classList.add('is-visible');
           });
+          revealInitDone = true;
           return;
         }
 
@@ -1191,7 +1193,6 @@
         window.addEventListener('resize', requestUpdate);
         update();
       })();
-      initScrollProgress();
 
       (function initMobileNav() {
         const header = document.querySelector('.site-header');
@@ -1210,7 +1211,6 @@
         window.addEventListener('resize', () => { if (!window.matchMedia('(max-width: 58rem)').matches) setOpen(false); });
         document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
       })();
-      initMobileNav();
 
       (function initHeroScroll() {
         const hero = document.querySelector('#inicio');
