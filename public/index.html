@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portafolio personal para compartir proyectos, progreso, novedades y formas de apoyo.">
+    <title>Tu nombre · Portafolio de creador</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <header class="site-header">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>Tu nombre</span>
+      </a>
+      <nav aria-label="Principal">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#en-marcha">En marcha</a>
+        <a href="#apoya">Apoyar</a>
+        <a href="#comunidad">Comunidad</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section id="inicio" class="hero" aria-labelledby="hero-title">
+        <div class="hero-mesh" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-blue" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-purple" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Portafolio personal · Creador emergente</p>
+            <h1 id="hero-title">
+              Convierte tus ideas
+              <span class="gradient-text">en proyectos reales.</span>
+            </h1>
+            <p class="lead">
+              No necesitas esperar a ser perfecto. Empieza con lo que puedes crear hoy,
+              comparte tu proceso y convierte cada aprendizaje en el siguiente proyecto.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="#proyectos">Ver mis proyectos</a>
+              <a class="button button-secondary" href="#apoya">Apoyar</a>
+              <a class="button button-secondary" href="#contacto">Contactar</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-labelledby="current-project-title">
+            <div class="hero-card-header">
+              <span class="status-badge">En construcción</span>
+              <span class="hero-card-kicker">Proyecto actual</span>
+            </div>
+            <div class="avatar-placeholder" aria-hidden="true">Foto</div>
+            <p class="eyebrow">Ahora mismo</p>
+            <h2 id="current-project-title">Nombre de tu proyecto actual</h2>
+            <p>Describe el problema que quieres resolver y el siguiente paso.</p>
+            <div class="hero-card-footer">
+              <span>Idea</span>
+              <span aria-hidden="true">→</span>
+              <span>Prototipo</span>
+              <span aria-hidden="true">→</span>
+              <span>Publicar</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="sobre-mi" class="section" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div>
+            <p class="eyebrow">Sobre mí</p>
+            <h2 id="about-title">Una persona empezando a crear</h2>
+            <p>
+              Cuenta tu historia, qué te impulsa, qué tema o problema te interesa,
+              qué habilidades estás desarrollando y qué tipo de proyectos quieres publicar.
+            </p>
+            <p>
+              Este espacio está pensado para no esperar a tener un gran portafolio:
+              puedes compartir prototipos, aprendizajes, trabajos en curso y mejoras.
+            </p>
+          </div>
+          <div class="learning-card">
+            <h3>Estoy aprendiendo</h3>
+            <ul class="chips">
+              <li>Tecnología</li>
+              <li>Diseño</li>
+              <li>Creación</li>
+              <li>Producto</li>
+            </ul>
+            <h3>Mi objetivo</h3>
+            <p>Explica qué quieres crear, aprender o conseguir con tus proyectos.</p>
+          </div>
+        </div>
+
+        <div class="container journey-grid" aria-label="Marcadores de trayectoria">
+          <article class="journey-card">
+            <span>01</span>
+            <h3>Empezando</h3>
+            <p>Primeros pasos, primeras pruebas y aprendizajes.</p>
+          </article>
+          <article class="journey-card">
+            <span>02</span>
+            <h3>Creando</h3>
+            <p>Prototipos, proyectos pequeños y mejoras continuas.</p>
+          </article>
+          <article class="journey-card">
+            <span>03</span>
+            <h3>Compartiendo</h3>
+            <p>Novedades, feedback, comunidad y versiones publicadas.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="proyectos" class="section section-alt" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Portafolio</p>
+              <h2 id="projects-title">Proyectos</h2>
+              <p>
+                Pequeños y grandes proyectos, prototipos, trabajos en curso y piezas publicadas.
+                Añade tus proyectos en <code>public/projects.json</code>.
+              </p>
+            </div>
+            <a class="text-link" href="#en-marcha">Ver proyecto actual</a>
+          </div>
+
+          <div id="projects-list" class="projects-grid"></div>
+          <p id="projects-empty" class="muted empty-state" hidden>Todavía no hay proyectos publicados.</p>
+        </div>
+      </section>
+
+      <section id="en-marcha" class="section" aria-labelledby="progress-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Progreso</p>
+            <h2 id="progress-title">En marcha</h2>
+            <p>Comparte qué estás construyendo ahora y qué viene después.</p>
+          </div>
+
+          <div class="progress-layout">
+            <article class="focus-card">
+              <p class="eyebrow">Proyecto actual</p>
+              <h3>Nombre del proyecto</h3>
+              <p>Qué quieres conseguir, qué problema resuelve y qué has hecho ya.</p>
+              <div class="progress-track" aria-hidden="true"><span></span></div>
+              <p class="form-hint">No inventes porcentajes: reemplaza por progreso real.</p>
+              <ul class="check-list">
+                <li>Primer paso</li>
+                <li>Siguiente paso</li>
+                <li>Objetivo siguiente</li>
+              </ul>
+            </article>
+
+            <div class="roadmap" aria-label="Hoja de ruta">
+              <article class="roadmap-item">
+                <span class="roadmap-status">Hecho</span>
+                <h3>Hito</h3>
+                <p>Describe qué ya está completado.</p>
+              </article>
+              <article class="roadmap-item current">
+                <span class="roadmap-status">En curso</span>
+                <h3>Hito</h3>
+                <p>Describe en qué estás trabajando.</p>
+              </article>
+              <article class="roadmap-item">
+                <span class="roadmap-status">Pendiente</span>
+                <h3>Hito</h3>
+                <p>Describe qué quieres conseguir después.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="apoya" class="section section-alt" aria-labelledby="support-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Comunidad</p>
+            <h2 id="support-title">Formas de apoyar</h2>
+            <p>
+              Hay muchas formas de ayudar, aunque no se pueda hacer una donación:
+              compartir, probar, opinar, contribuir, recomendar o seguir el proyecto.
+            </p>
+          </div>
+
+          <div class="support-grid">
+            <article class="support-card">
+              <span class="card-label">01</span>
+              <h3>Compartir</h3>
+              <p>Comparte proyectos, novedades o el enlace con personas interesadas.</p>
+              <a href="#comunidad">Ver comunidad</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">02</span>
+              <h3>Dar feedback</h3>
+              <p>Cuenta qué funciona, qué no, qué falta y qué podría ser más claro.</p>
+              <a href="#contacto">Enviar comentario</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">03</span>
+              <h3>Ayudar a probar</h3>
+              <p>Prueba prototipos, reporta errores y revisa nuevas versiones.</p>
+              <a href="#contacto">Ofrecer ayuda</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">04</span>
+              <h3>Contribuir</h3>
+              <p>Contribuye con código, documentación, diseño, traducciones o ideas.</p>
+              <a href="#contacto">Saber cómo contribuir</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">05</span>
+              <h3>Sugerir funciones</h3>
+              <p>Propón mejoras concretas o cuenta qué problema necesitas resolver.</p>
+              <a href="#contacto">Sugerir</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">06</span>
+              <h3>Donar</h3>
+              <p>Haz una donación puntual para apoyar tiempo, herramientas o infraestructura.</p>
+              <a href="#donaciones">Donar</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">07</span>
+              <h3>Comprar un producto</h3>
+              <p>Compra o recibe el instalador de uno de mis productos.</p>
+              <a href="#instalador">Ver producto</a>
+            </article>
+            <article class="support-card">
+              <span class="card-label">08</span>
+              <h3>Recibir novedades</h3>
+              <p>Suscríbete para seguir avances, versiones, aprendizajes y nuevos proyectos.</p>
+              <a href="#comunidad">Suscribirme</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="donaciones" class="section" aria-labelledby="donations-title">
+        <div class="container narrow">
+          <p class="eyebrow">Apoyo económico</p>
+          <h2 id="donations-title">Donaciones</h2>
+          <p>
+            Explica qué permite tu apoyo: terminar una función, pagar herramientas,
+            investigar, crear contenido o dedicar tiempo a un proyecto. Los pagos se
+            procesan de forma segura con Stripe Checkout.
+          </p>
+
+          <form id="donation-form" class="payment-form">
+            <label for="donation-amount">Monto</label>
+            <div class="amount-input">
+              <input id="donation-amount" name="amount" type="number" min="1" max="1000" step="0.01" value="5" required>
+              <span id="donation-currency">USD</span>
+            </div>
+            <div class="amount-presets" aria-label="Montos sugeridos">
+              <button type="button" data-amount="5">5</button>
+              <button type="button" data-amount="10">10</button>
+              <button type="button" data-amount="25">25</button>
+              <button type="button" data-amount="50">50</button>
+            </div>
+            <button type="submit">Donar</button>
+          </form>
+          <p id="donation-status" class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-hint">Donación puntual. Añade términos, privacidad y reembolsos antes de publicar.</p>
+        </div>
+      </section>
+
+      <section id="instalador" class="section section-alt" aria-labelledby="installer-title">
+        <div class="container product-panel">
+          <div class="product-copy">
+            <p class="eyebrow">Producto</p>
+            <h2 id="installer-title">Instalador de mi producto</h2>
+            <p id="installer-name">Instalador de mi producto</p>
+            <p>
+              Describe el producto, versión, sistema operativo, requisitos, qué incluye,
+              para quién está indicado, qué soporte recibes y cómo se entrega. El precio
+              y la moneda se configuran en Stripe.
+            </p>
+            <p class="form-hint">Tras confirmarse el pago, se verifica la sesión antes de entregar el archivo.</p>
+          </div>
+
+          <div class="product-action">
+            <button id="buy-installer" type="button">Comprar instalador</button>
+            <p id="purchase-status" class="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="comunidad" class="section" aria-labelledby="community-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Novedades</p>
+            <h2 id="community-title">Comunidad y redes</h2>
+            <p>Ofrece formas sencillas de seguir avances, participar y recibir novedades.</p>
+          </div>
+
+          <div class="community-grid">
+            <div class="community-card">
+              <h3>Redes sociales</h3>
+              <p>Añade enlaces reales en <code>public/social.json</code>.</p>
+              <div id="social-links" class="social-links"></div>
+              <p id="social-empty" class="muted" hidden>Todavía no hay redes configuradas.</p>
+            </div>
+
+            <div class="community-card">
+              <h3>Boletín</h3>
+              <p>Recibe novedades sobre proyectos, versiones y aprendizajes. Configura el envío antes de publicar.</p>
+
+              <form id="newsletter-form" class="newsletter-form">
+                <label for="newsletter-email">Correo electrónico</label>
+                <input id="newsletter-email" name="email" type="email" autocomplete="email" required>
+                <label class="checkbox-label">
+                  <input name="consent" type="checkbox" required>
+                  Quiero recibir novedades. Acepto la política de privacidad.
+                </label>
+                <button type="submit">Suscribirme</button>
+              </form>
+              <p id="newsletter-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="community-card">
+              <h3>Contribuir</h3>
+              <p>Explica dónde encontrar documentación, incidencias, pautas y cómo ayudar.</p>
+              <a class="button button-secondary" href="#contacto">Contactar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section section-alt" aria-labelledby="faq-title">
+        <div class="container narrow">
+          <p class="eyebrow">Preguntas</p>
+          <h2 id="faq-title">FAQ</h2>
+          <div class="faq-list">
+            <details>
+              <summary>¿Qué estás creando?</summary>
+              <p>Describe tu proyecto actual, objetivo, estado y siguientes pasos.</p>
+            </details>
+            <details>
+              <summary>¿Qué estado tienen tus proyectos?</summary>
+              <p>Indica si son ideas, prototipos, trabajos en curso, versiones publicadas o archivados.</p>
+            </details>
+            <details>
+              <summary>¿Cómo puedo ayudarte?</summary>
+              <p>Compartir, probar, sugerir, contribuir, recomendar, seguir, donar o comprar son opciones posibles.</p>
+            </details>
+            <details>
+              <summary>¿Qué incluye el instalador?</summary>
+              <p>Lista contenido, versión, requisitos, instalación, actualizaciones, soporte y reembolsos.</p>
+            </details>
+            <details>
+              <summary>¿Las donaciones son recurrentes?</summary>
+              <p>No. Este esqueleto prepara donaciones puntuales; añade suscripciones si las necesitas.</p>
+            </details>
+            <details>
+              <summary>¿Qué licencia tienen los proyectos?</summary>
+              <p>Indica licencia, uso permitido, atribución y condiciones comerciales para cada proyecto.</p>
+            </details>
+            <details>
+              <summary>¿Cómo puedo contactar contigo?</summary>
+              <p>Sustituye los datos de contacto y redes sociales por canales reales.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="contacto" class="section contact-section" aria-labelledby="contact-title">
+        <div class="container contact-grid">
+          <div>
+            <p class="eyebrow">Contacto</p>
+            <h2 id="contact-title">¿Tienes feedback, una idea o quieres ayudar?</h2>
+            <p>
+              Invita a probar proyectos, reportar errores, sugerir funciones, contribuir,
+              proponer colaboraciones o simplemente saludar. Añade un canal real antes de publicar.
+            </p>
+          </div>
+          <div class="contact-card">
+            <p><strong>Correo:</strong> contacto@tu-dominio.com</p>
+            <p><strong>Comunidad:</strong> Tu chat, foro o servidor</p>
+            <p><strong>Ubicación:</strong> Tu ciudad o ámbito</p>
+            <a class="button" href="mailto:contacto@tu-dominio.com">Contactar</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <p class="brand-name">Tu nombre</p>
+          <p>Portafolio personal · Proyectos empezando</p>
+          <p class="form-hint">Añade términos, privacidad, reembolsos, licencia y contacto real.</p>
+        </div>
+        <nav aria-label="Footer">
+          <a href="#proyectos">Proyectos</a>
+          <a href="#apoya">Apoyar</a>
+          <a href="#comunidad">Comunidad</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+      <div class="container copyright">
+        <p>© Año Tu nombre. Sustituye estos marcadores.</p>
+      </div>
+    </footer>
+  </body>
+</html>
