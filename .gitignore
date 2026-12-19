@@ -1,4 +1,6 @@
 node_modules/
+.taste-skill/
+.sarued-*/
 .env
 .env.*
 !.env.example

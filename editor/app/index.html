@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Editor de proyectos · SARUED</title>
+  <link rel="stylesheet" href="/estudio.css">
+  <link rel="stylesheet" href="editor.css">
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav__bar">
+      <a class="brand" href="/"><span class="avatar"></span>SARUED</a>
+      <a class="link" href="/" target="_blank" rel="noopener">Ver portafolio ↗</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title">
+      <h1>Editor de proyectos</h1>
+      <p>Los cambios se guardan en este equipo y en el HTML portátil. GitHub Pages se actualiza al publicar la carpeta <code>docs</code>.</p>
+    </div>
+    <form id="editor">
+      <fieldset id="workspace" disabled>
+        <div class="workspace">
+          <aside>
+            <h2>Proyectos</h2>
+            <div id="list"></div>
+            <button type="button" id="add" class="btn btn--secondary">＋ Nuevo proyecto</button>
+            <div class="support">
+              <h2>Donaciones</h2>
+              <label>Enlace de donaciones
+                <input id="donation" type="url" maxlength="1500" pattern="https://.+" placeholder="https://">
+              </label>
+              <p>Deja el campo vacío para usar Stripe en el servidor o mostrar la pausa en la versión estática.</p>
+            </div>
+          </aside>
+          <div id="empty" hidden><h2>Aún no hay proyectos</h2><p>Usa «Nuevo proyecto» para crear la primera ficha.</p></div>
+          <fieldset class="sheet" id="sheet">
+            <div class="sheet-top">
+              <h2>Ficha del proyecto</h2>
+              <div class="sort">
+                <button type="button" id="up" aria-label="Subir proyecto" title="Subir proyecto">↑</button>
+                <button type="button" id="down" aria-label="Bajar proyecto" title="Bajar proyecto">↓</button>
+              </div>
+            </div>
+            <div class="pair">
+              <label>Nombre<input name="title" maxlength="60" required></label>
+              <label>Estado<input name="status" maxlength="32" list="states" required></label>
+              <datalist id="states"><option>Prototipo</option><option>En desarrollo</option><option>Código disponible</option><option>Publicado</option><option>En pausa</option></datalist>
+            </div>
+            <label>Descripción<textarea name="description" rows="3" maxlength="300" required></textarea></label>
+            <div class="pair">
+              <label>Portada
+                <select name="cover">
+                  <option value="sky">Violeta</option>
+                  <option value="studio">Azotea</option>
+                  <option value="school">Editorial</option>
+                  <option value="wallet">Presupuesto</option>
+                </select>
+              </label>
+              <label>Imagen personalizada
+                <input name="image" type="url" pattern="https://.+" maxlength="1500" placeholder="https://">
+              </label>
+            </div>
+            <div class="pair">
+              <label>Sitio o demo<input name="url" type="url" pattern="https://.+" maxlength="1500" placeholder="https://"></label>
+              <label>Repositorio<input name="repo" type="url" pattern="https://.+" maxlength="1500" placeholder="https://"></label>
+            </div>
+            <div class="pair">
+              <label>Enlace de descarga<input name="download" type="url" pattern="https://.+" maxlength="1500" placeholder="https://"></label>
+              <label>Contenido y formato<input name="format" maxlength="55" placeholder="Ej. Código fuente · ZIP"></label>
+            </div>
+            <div class="work">
+              <h2>En marcha</h2>
+              <label class="choice"><input type="radio" id="featured" name="featured"> Destacar este proyecto en «En marcha»</label>
+              <label>Avances<textarea name="progress" maxlength="440" rows="3"></textarea></label>
+              <label>Próximo paso<textarea name="next" maxlength="300" rows="2"></textarea></label>
+            </div>
+            <button class="remove" id="remove" type="button">Eliminar proyecto</button>
+          </fieldset>
+        </div>
+      </fieldset>
+      <div class="toolbar">
+        <p role="status" id="status">Abriendo el catálogo…</p>
+        <button type="button" id="restore" disabled>Descartar</button>
+        <button class="btn btn--primary" id="save" disabled>Guardar cambios</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

@@ -2,11 +2,13 @@
   "name": "portafolio",
   "version": "0.1.0",
   "private": true,
-  "description": "Esqueleto personal para un creador emergente con proyectos, apoyo, novedades, donaciones y venta de instalador",
+  "description": "Portafolio de SARUED y editor local de proyectos",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js"
+    "editor": "node editor/servidor.js",
+    "build": "node editor/archivos.js",
+    "check": "node --check server.js && node --check editor/servidor.js && node --check editor/archivos.js && node --check editor/app/editor.js && node --check docs/estudio.js"
   },
   "engines": {
     "node": ">=18.0.0"

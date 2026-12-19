@@ -9,6 +9,7 @@ const Stripe = require('stripe');
 
 const rootDir = __dirname;
 const publicDir = path.join(rootDir, 'public');
+const siteDir = path.join(rootDir, 'docs');
 
 function parsePositiveInteger(value, fallback) {
   const parsed = Number.parseInt(value, 10);
@@ -151,9 +152,25 @@ app.post('/webhook', express.raw({ type: 'application/json' }), (req, res) => {
 });
 
 app.use(express.json({ limit: '1kb' }));
+app.get(['/', '/index', '/index.html'], async (req, res, next) => {
+  try {
+    const page = await fs.readFile(path.join(siteDir, 'index.html'), 'utf8');
+    res.type('html').send(page.replace('<html ', '<html data-server '));
+  } catch (error) {
+    next(error);
+  }
+});
+app.use(express.static(siteDir));
 app.use(express.static(publicDir, { extensions: ['html'] }));
 
-app.get('/api/config', (req, res) => {
+async function installerAvailable() {
+  if (!stripe || !process.env.INSTALLER_PRICE_ID || !process.env.INSTALLER_PATH) return false;
+  const file = path.resolve(rootDir, process.env.INSTALLER_PATH);
+  if (isInsideDirectory(publicDir, file) || isInsideDirectory(siteDir, file)) return false;
+  return fs.stat(file).then(stat => stat.isFile(), () => false);
+}
+
+app.get('/api/config', async (req, res) => {
   return res.json({
     paymentsConfigured: Boolean(stripe),
     currency,
@@ -163,8 +180,8 @@ app.get('/api/config', (req, res) => {
       amountStep: allowsFractionalAmount(currency) ? 0.01 : 1,
     },
     installer: {
-      purchaseConfigured: Boolean(stripe && process.env.INSTALLER_PRICE_ID),
-      name: process.env.INSTALLER_PRODUCT_NAME || 'Instalador de mi producto',
+      purchaseConfigured: await installerAvailable(),
+      name: process.env.INSTALLER_PRODUCT_NAME || 'Instalador',
     },
   });
 });
@@ -282,6 +299,9 @@ app.post('/api/installer/checkout', async (req, res) => {
   if (!priceId) {
     return res.status(503).json({ error: 'Falta configurar INSTALLER_PRICE_ID con un precio de Stripe.' });
   }
+  if (!(await installerAvailable())) {
+    return res.status(503).json({ error: 'El instalador no está disponible.' });
+  }
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -338,7 +358,7 @@ app.get('/download-installer', async (req, res) => {
   }
 
   const installerPath = path.resolve(rootDir, configuredInstallerPath);
-  if (isInsideDirectory(publicDir, installerPath)) {
+  if (isInsideDirectory(publicDir, installerPath) || isInsideDirectory(siteDir, installerPath)) {
     console.error('INSTALLER_PATH apunta dentro de la carpeta pública; mueve el instalador a una carpeta privada.');
     return res.status(500).send('La ruta del instalador no es segura.');
   }

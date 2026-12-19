@@ -1,11 +1,24 @@
-# Portafolio personal de un creador emergente — esqueleto en blanco
+# SARUED · Portafolio y editor de proyectos
 
 ## Sitio publicado
 
 - **Portafolio (GitHub Pages):** https://rsgomez0526.github.io/portafolio/
 - **Código:** https://github.com/rsgomez0526/portafolio
 
-El sitio publicado se sirve desde `docs/index.html`, que es una copia autocontenida de `portafolio.html` (CSS, JS e imagen incrustados, sin dependencias externas). Para actualizarlo: copia `portafolio.html` sobre `docs/index.html` y haz commit.
+GitHub Pages sirve la portada desde `docs/index.html`. La vista portátil `portafolio.html` incorpora los estilos, las fuentes y las ilustraciones locales. Las imágenes externas y los enlaces requieren conexión.
+
+## Actualizar proyectos
+
+1. En Windows, abre `Abrir editor.cmd`. También puedes ejecutar `npm ci` una vez y luego `npm run editor`. El editor escucha exclusivamente en [este equipo](http://127.0.0.1:4176/editor/).
+2. Elige una ficha o pulsa **Nuevo proyecto**. Puedes cambiar el orden con las flechas y marcar el proyecto que aparece en **En marcha**. Los enlaces de descarga necesitan una descripción del archivo. Para los enlaces externos usa HTTPS.
+3. Pulsa **Guardar cambios** y abre **Ver portafolio**. El editor actualiza `docs/catalogo.js` y genera `portafolio.html`. Al abrir dos ventanas, la segunda avisa si la primera ya guardó una versión más reciente.
+4. Para actualizar GitHub Pages publica los cambios de `docs/` en la rama `main`. Los archivos de `editor/` son locales. Para rehacer el HTML portátil después de editar el diseño ejecuta `npm run build`.
+
+La sección de donaciones admite un enlace público. Si el campo está vacío, la página estática indica que los aportes están en pausa. Con `npm start` se usa el mismo diseño y se habilitan los servicios existentes de Stripe cuando están configurados. El instalador de pago necesita precio y archivo privado. Los ZIP públicos corresponden al código fuente de cada repositorio.
+
+## Referencia de la plantilla anterior
+
+La documentación que sigue describe la plantilla de `public/` y sus servicios opcionales. La portada actual usa `docs/catalogo.js` para los proyectos.
 
 Plantilla para una persona que está empezando a crear proyectos. Incluye un portafolio progresivo, proyecto actual, hoja de ruta, formas de apoyo, comunidad, novedades, FAQ, contacto, **donaciones puntuales** y **cobro por entregar un instalador**. Usa Node.js + Express y **Stripe Checkout**.
 
