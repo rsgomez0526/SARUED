@@ -23,7 +23,7 @@ window.catalogo = {
       "description": "Un sitio para leer blogs estudiantiles y participar en un foro de publicaciones.",
       "cover": "school",
       "image": "",
-      "repo": "https://github.com/rsgomez0526/coar-junin",
+      "repo": "",
       "url": "",
       "download": "https://github.com/rsgomez0526/coar-junin/archive/HEAD.zip",
       "format": "Código fuente · ZIP",
@@ -37,12 +37,40 @@ window.catalogo = {
       "description": "Mi portafolio de desarrollo web. La escena de la azotea combina ilustraciones en píxeles y movimiento al desplazarte.",
       "cover": "studio",
       "image": "",
-      "repo": "https://github.com/rsgomez0526/portafolio",
+      "repo": "",
       "url": "https://rsgomez0526.github.io/portafolio/",
       "download": "https://github.com/rsgomez0526/portafolio/archive/HEAD.zip",
       "format": "Código fuente · ZIP",
       "progress": "El editor local reúne las fichas, los avances y las descargas del portafolio.",
       "next": ""
+    },
+    {
+      "id": "songfy-celular",
+      "title": "Songfy para celular",
+      "status": "En desarrollo",
+      "description": "Una experiencia musical pensada para descubrir canciones, organizar favoritos y escuchar desde el teléfono.",
+      "cover": "sky",
+      "image": "",
+      "repo": "",
+      "url": "",
+      "download": "",
+      "format": "",
+      "progress": "Estoy definiendo la navegación principal y la forma de presentar las canciones en una pantalla pequeña.",
+      "next": "Probar la búsqueda, la cola de reproducción y los controles con una mano."
+    },
+    {
+      "id": "songfy-laptop",
+      "title": "Songfy para laptop",
+      "status": "En desarrollo",
+      "description": "La versión de escritorio de Songfy, con más espacio para explorar música, listas y reproducción.",
+      "cover": "studio",
+      "image": "",
+      "repo": "",
+      "url": "",
+      "download": "",
+      "format": "",
+      "progress": "Estoy adaptando la experiencia musical a una pantalla amplia y a un uso prolongado.",
+      "next": "Diseñar la biblioteca, el panel de reproducción y los atajos de teclado."
     }
   ]
 };

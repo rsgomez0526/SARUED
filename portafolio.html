@@ -828,7 +828,7 @@ footer { border-top: 1px solid var(--line); }
       "description": "Un sitio para leer blogs estudiantiles y participar en un foro de publicaciones.",
       "cover": "school",
       "image": "",
-      "repo": "https://github.com/rsgomez0526/coar-junin",
+      "repo": "",
       "url": "",
       "download": "https://github.com/rsgomez0526/coar-junin/archive/HEAD.zip",
       "format": "Código fuente · ZIP",
@@ -842,12 +842,40 @@ footer { border-top: 1px solid var(--line); }
       "description": "Mi portafolio de desarrollo web. La escena de la azotea combina ilustraciones en píxeles y movimiento al desplazarte.",
       "cover": "studio",
       "image": "",
-      "repo": "https://github.com/rsgomez0526/portafolio",
+      "repo": "",
       "url": "https://rsgomez0526.github.io/portafolio/",
       "download": "https://github.com/rsgomez0526/portafolio/archive/HEAD.zip",
       "format": "Código fuente · ZIP",
       "progress": "El editor local reúne las fichas, los avances y las descargas del portafolio.",
       "next": ""
+    },
+    {
+      "id": "songfy-celular",
+      "title": "Songfy para celular",
+      "status": "En desarrollo",
+      "description": "Una experiencia musical pensada para descubrir canciones, organizar favoritos y escuchar desde el teléfono.",
+      "cover": "sky",
+      "image": "",
+      "repo": "",
+      "url": "",
+      "download": "",
+      "format": "",
+      "progress": "Estoy definiendo la navegación principal y la forma de presentar las canciones en una pantalla pequeña.",
+      "next": "Probar la búsqueda, la cola de reproducción y los controles con una mano."
+    },
+    {
+      "id": "songfy-laptop",
+      "title": "Songfy para laptop",
+      "status": "En desarrollo",
+      "description": "La versión de escritorio de Songfy, con más espacio para explorar música, listas y reproducción.",
+      "cover": "studio",
+      "image": "",
+      "repo": "",
+      "url": "",
+      "download": "",
+      "format": "",
+      "progress": "Estoy adaptando la experiencia musical a una pantalla amplia y a un uso prolongado.",
+      "next": "Diseñar la biblioteca, el panel de reproducción y los atajos de teclado."
     }
   ]
 };
@@ -903,7 +931,6 @@ function projectCard(project) {
   body.append(element('small', project.status), element('h3', project.title), element('p', project.description));
   if (project.id === featured) links.append(action('Ver avances ↓', '#en-marcha'));
   if (project.url) links.append(action('Ver sitio ↗', project.url));
-  if (project.repo) links.append(action('Código ↗', project.repo));
   if (project.download && !project.repo) links.append(action('Descargar ↓', '#descargas'));
   if (links.childElementCount) body.append(links);
   card.append(cover(project), body);
@@ -970,14 +997,12 @@ $('#progress').textContent = current?.progress || current?.description || '';
 $('.next').hidden = !current?.next;
 $('#next-step').textContent = current?.next || '';
 if (current?.download) $('#current-actions').append(action('Ver descarga ↓', '#descargas'));
-if (current?.repo) $('#current-actions').append(action('Ver código ↗', current.repo));
 
 const available = projects.filter(project => project.download);
 for (const project of available) {
   const row = element('div', '', 'row');
   const description = element('div');
   description.append(element('h3', project.title), element('p', project.format));
-  if (project.repo) description.append(action('Consultar repositorio ↗', project.repo));
   const download = action('Descargar ↓', project.download, 'btn btn--secondary');
   download.setAttribute('aria-label', 'Descargar ' + project.title + ' · ' + project.format);
   row.append(description, download);
