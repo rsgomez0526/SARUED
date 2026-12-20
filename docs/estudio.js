@@ -58,34 +58,13 @@ function projectCard(project) {
 const rail = $('.rail');
 const projectSection = $('#proyectos');
 const projectStage = projectSection.querySelector('.project-stage');
-const arrows = $('.arrows');
-const [previous, next] = arrows.children;
 rail.append(...projects.map(projectCard));
 if (!projects.length) rail.append(element('p', 'Aún no hay proyectos en el catálogo.'));
-
-function controls() {
-  const last = rail.scrollWidth - rail.clientWidth;
-  arrows.hidden = last < 2;
-  previous.disabled = rail.scrollLeft <= 1;
-  next.disabled = rail.scrollLeft >= last - 2;
-}
-
-function slide(direction) {
-  if (rail.children.length < 2) return;
-  const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
-  rail.scrollBy({ left: step * direction, behavior: reduced.matches ? 'auto' : 'smooth' });
-}
-
-previous.onclick = () => slide(-1);
-next.onclick = () => slide(1);
 rail.addEventListener('keydown', event => {
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
   event.preventDefault();
-  slide(event.key === 'ArrowRight' ? 1 : -1);
+  rail.scrollBy({ left: (event.key === 'ArrowRight' ? 1 : -1) * rail.clientWidth * 0.82, behavior: reduced.matches ? 'auto' : 'smooth' });
 });
-rail.addEventListener('scroll', controls, { passive: true });
-new ResizeObserver(controls).observe(rail);
-controls();
 
 function measureProjectScroll() {
   if (reduced.matches || innerWidth <= 720) {
