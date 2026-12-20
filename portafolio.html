@@ -553,6 +553,9 @@ h3 + p, p + p { margin-top: 14px; }
 .bubble .pixel-heart { width: 48%; background: #cb48a5; }
 
 .section { min-height: 100svh; display: grid; align-content: center; padding: clamp(60px, 8vw, 112px) 0; }
+.project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); display: block; padding: 0; }
+.project-stage { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; overflow: hidden; }
+.project-scroll .rail { overflow: visible; transform: translateX(var(--project-shift, 0px)); will-change: transform; }
 .section.tint { background: var(--surface); }
 .section-head { justify-content: space-between; gap: 12px; margin-bottom: 40px; }
 .section-head h2 { margin: 0; }
@@ -647,6 +650,8 @@ footer { border-top: 1px solid var(--line); }
   .mascot { position: relative; inset: auto; height: clamp(250px, 35svh, 385px); margin: 26px 0 5.5svh; }
   .bubble { width: 46px; }
   .section { padding-block: 68px; }
+  .project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); padding: 0; }
+  .project-stage { min-height: 100svh; }
   .section h2, .section h2.mo-la__type { font-size: clamp(32px, 8.6vw, 46px); }
   .section-head { margin-bottom: 24px; align-items: end; }
   .arrows { gap: 6px; }
@@ -711,7 +716,8 @@ footer { border-top: 1px solid var(--line); }
       </div>
     </section>
 
-    <section id="proyectos" class="section" aria-labelledby="works-title">
+    <section id="proyectos" class="section project-scroll" aria-labelledby="works-title">
+      <div class="project-stage">
       <div class="wrap">
         <div class="section-head">
           <h2 id="works-title">Mis proyectos</h2>
@@ -722,6 +728,7 @@ footer { border-top: 1px solid var(--line); }
         </div>
         <div class="rail" tabindex="0" role="region" aria-label="Galería horizontal de proyectos"></div>
         <noscript>Consulta los proyectos en <a href="https://github.com/rsgomez0526">GitHub</a>.</noscript>
+      </div>
       </div>
     </section>
 
@@ -904,6 +911,8 @@ function projectCard(project) {
 }
 
 const rail = $('.rail');
+const projectSection = $('#proyectos');
+const projectStage = projectSection.querySelector('.project-stage');
 const arrows = $('.arrows');
 const [previous, next] = arrows.children;
 rail.append(...projects.map(projectCard));
@@ -932,6 +941,29 @@ rail.addEventListener('keydown', event => {
 rail.addEventListener('scroll', controls, { passive: true });
 new ResizeObserver(controls).observe(rail);
 controls();
+
+function measureProjectScroll() {
+  if (reduced.matches || innerWidth <= 720) {
+    projectSection.style.removeProperty('--project-travel');
+    projectSection.style.removeProperty('--project-shift');
+    return;
+  }
+  const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  projectSection.style.setProperty('--project-travel', travel + 'px');
+}
+function updateProjectScroll() {
+  if (reduced.matches || innerWidth <= 720) return;
+  const start = projectSection.offsetTop;
+  const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const progress = Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, travel)));
+  projectSection.style.setProperty('--project-shift', (-travel * progress) + 'px');
+}
+new ResizeObserver(measureProjectScroll).observe(projectStage);
+addEventListener('scroll', updateProjectScroll, { passive: true });
+addEventListener('resize', () => { measureProjectScroll(); updateProjectScroll(); });
+reduced.addEventListener('change', () => { measureProjectScroll(); updateProjectScroll(); });
+measureProjectScroll();
+updateProjectScroll();
 
 $('#current-title').textContent = current?.title || 'Sin proyecto destacado';
 $('#progress').textContent = current?.progress || current?.description || '';

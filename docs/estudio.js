@@ -57,6 +57,8 @@ function projectCard(project) {
 }
 
 const rail = $('.rail');
+const projectSection = $('#proyectos');
+const projectStage = projectSection.querySelector('.project-stage');
 const arrows = $('.arrows');
 const [previous, next] = arrows.children;
 rail.append(...projects.map(projectCard));
@@ -85,6 +87,29 @@ rail.addEventListener('keydown', event => {
 rail.addEventListener('scroll', controls, { passive: true });
 new ResizeObserver(controls).observe(rail);
 controls();
+
+function measureProjectScroll() {
+  if (reduced.matches || innerWidth <= 720) {
+    projectSection.style.removeProperty('--project-travel');
+    projectSection.style.removeProperty('--project-shift');
+    return;
+  }
+  const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  projectSection.style.setProperty('--project-travel', travel + 'px');
+}
+function updateProjectScroll() {
+  if (reduced.matches || innerWidth <= 720) return;
+  const start = projectSection.offsetTop;
+  const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const progress = Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, travel)));
+  projectSection.style.setProperty('--project-shift', (-travel * progress) + 'px');
+}
+new ResizeObserver(measureProjectScroll).observe(projectStage);
+addEventListener('scroll', updateProjectScroll, { passive: true });
+addEventListener('resize', () => { measureProjectScroll(); updateProjectScroll(); });
+reduced.addEventListener('change', () => { measureProjectScroll(); updateProjectScroll(); });
+measureProjectScroll();
+updateProjectScroll();
 
 $('#current-title').textContent = current?.title || 'Sin proyecto destacado';
 $('#progress').textContent = current?.progress || current?.description || '';

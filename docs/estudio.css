@@ -202,6 +202,9 @@ h3 + p, p + p { margin-top: 14px; }
 .bubble .pixel-heart { width: 48%; background: #cb48a5; }
 
 .section { min-height: 100svh; display: grid; align-content: center; padding: clamp(60px, 8vw, 112px) 0; }
+.project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); display: block; padding: 0; }
+.project-stage { position: sticky; top: 0; min-height: 100svh; display: grid; align-content: center; overflow: hidden; }
+.project-scroll .rail { overflow: visible; transform: translateX(var(--project-shift, 0px)); will-change: transform; }
 .section.tint { background: var(--surface); }
 .section-head { justify-content: space-between; gap: 12px; margin-bottom: 40px; }
 .section-head h2 { margin: 0; }
@@ -296,6 +299,8 @@ footer { border-top: 1px solid var(--line); }
   .mascot { position: relative; inset: auto; height: clamp(250px, 35svh, 385px); margin: 26px 0 5.5svh; }
   .bubble { width: 46px; }
   .section { padding-block: 68px; }
+  .project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); padding: 0; }
+  .project-stage { min-height: 100svh; }
   .section h2, .section h2.mo-la__type { font-size: clamp(32px, 8.6vw, 46px); }
   .section-head { margin-bottom: 24px; align-items: end; }
   .arrows { gap: 6px; }
