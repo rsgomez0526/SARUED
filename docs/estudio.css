@@ -301,6 +301,9 @@ footer { border-top: 1px solid var(--line); }
   .section { padding-block: 68px; }
   .project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); padding: 0; }
   .project-stage { min-height: 100svh; }
+  .project-scroll { min-height: auto; }
+  .project-scroll .project-stage { position: static; height: auto; min-height: auto; padding-block: 68px; }
+  .project-scroll .rail { overflow-x: auto; overflow-y: hidden; transform: none !important; will-change: auto; }
   .section h2, .section h2.mo-la__type { font-size: clamp(32px, 8.6vw, 46px); }
   .section-head { margin-bottom: 24px; align-items: end; }
   .arrows { gap: 6px; }
