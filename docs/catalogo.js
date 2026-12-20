@@ -38,8 +38,8 @@ window.catalogo = {
       "cover": "studio",
       "image": "",
       "repo": "",
-      "url": "https://rsgomez0526.github.io/portafolio/",
-      "download": "https://github.com/rsgomez0526/portafolio/archive/HEAD.zip",
+      "url": "https://rsgomez0526.github.io/SARUED/",
+      "download": "https://github.com/rsgomez0526/SARUED/archive/HEAD.zip",
       "format": "Código fuente · ZIP",
       "progress": "El editor local reúne las fichas, los avances y las descargas del portafolio.",
       "next": ""

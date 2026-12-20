@@ -201,10 +201,12 @@ h3 + p, p + p { margin-top: 14px; }
 .bubble::before { content: ""; position: absolute; bottom: -10px; left: 15%; background: #fff3ff; width: 13px; height: 14px; clip-path: polygon(0 0,100% 0,0 100%); }
 .bubble .pixel-heart { width: 48%; background: #cb48a5; }
 
-.section { min-height: 100svh; display: grid; align-content: center; padding: clamp(60px, 8vw, 112px) 0; }
-.project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); display: flex; flex-direction: column; justify-content: flex-start; padding: 0; }
-.project-stage { position: sticky; top: 0; align-self: start; height: 100svh; min-height: 100svh; display: grid; align-content: center; overflow: hidden; }
-.project-scroll .rail { overflow: visible; transform: translateX(var(--project-shift, 0px)); will-change: transform; }
+.section { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding: clamp(60px, 8vw, 112px) 0; }
+.project-scroll { min-height: auto; }
+.project-stage, .project-stage .wrap { min-width: 0; }
+.project-scroll.pinned { display: block; align-content: start; padding: 0; min-height: calc(100svh + var(--project-travel)); }
+.pinned .project-stage { position: sticky; top: 0; height: 100svh; display: flex; align-items: center; padding-top: var(--nav-height); overflow: clip; }
+.pinned .rail { overflow: visible; transform: translateX(var(--project-shift, 0px)); }
 .section.tint { background: var(--surface); }
 .section-head { justify-content: space-between; gap: 12px; margin-bottom: 40px; }
 .section-head h2 { margin: 0; }
@@ -270,7 +272,7 @@ footer { border-top: 1px solid var(--line); }
   .support-link { margin-left: auto; }
   .toggle { display: grid; place-content: center; gap: 6px; border: 0; }
   .toggle span { width: 22px; height: 2px; background: currentColor; }
-  .nav__links { display: none; position: absolute; top: 100%; inset-inline: 0; padding: 15px 5% 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .nav__links { display: none; position: absolute; top: 100%; inset-inline: 0; max-height: calc(100dvh - var(--nav-height)); overflow-y: auto; padding: 15px 5% 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
   .open .nav__links { display: block; }
   .nav__links a { width: fit-content; }
   .hero::before { background-position: center, center, 73% bottom; }
@@ -298,12 +300,8 @@ footer { border-top: 1px solid var(--line); }
   }
   .mascot { position: relative; inset: auto; height: clamp(250px, 35svh, 385px); margin: 26px 0 5.5svh; }
   .bubble { width: 46px; }
-  .section { padding-block: 68px; }
-  .project-scroll { min-height: calc(100svh + var(--project-travel, 0px)); padding: 0; }
-  .project-stage { min-height: 100svh; }
-  .project-scroll { min-height: auto; }
-  .project-scroll .project-stage { position: static; height: auto; min-height: auto; padding-block: 68px; }
-  .project-scroll .rail { overflow-x: auto; overflow-y: hidden; transform: none !important; will-change: auto; }
+  .section { min-height: auto; padding-block: 48px; }
+  .project-scroll .rail { overscroll-behavior-x: contain; }
   .section h2, .section h2.mo-la__type { font-size: clamp(32px, 8.6vw, 46px); }
   .section-head { margin-bottom: 24px; align-items: end; }
   .arrows { gap: 6px; }

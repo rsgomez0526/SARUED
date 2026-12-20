@@ -63,31 +63,45 @@ if (!projects.length) rail.append(element('p', 'AÃºn no hay proyectos en el catÃ
 rail.addEventListener('keydown', event => {
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
   event.preventDefault();
-  rail.scrollBy({ left: (event.key === 'ArrowRight' ? 1 : -1) * rail.clientWidth * 0.82, behavior: reduced.matches ? 'auto' : 'smooth' });
+  if (rail.children.length < 2) return;
+  const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+  const delta = event.key === 'ArrowRight' ? step : -step;
+  if (projectSection.classList.contains('pinned')) {
+    const start = projectSection.offsetTop;
+    const end = start + rail.scrollWidth - rail.clientWidth;
+    window.scrollTo({ top: Math.max(start, Math.min(end, scrollY + delta)), behavior: 'smooth' });
+  } else {
+    rail.scrollBy({ left: delta, behavior: reduced.matches ? 'instant' : 'smooth' });
+  }
 });
 
+const desktop = matchMedia('(min-width: 721px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 function measureProjectScroll() {
-  if (reduced.matches || innerWidth <= 720) {
+  const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  const fits = projectStage.firstElementChild.offsetHeight + $('.nav').offsetHeight <= innerHeight;
+  const pinned = desktop.matches && fits && travel > 0;
+  projectSection.classList.toggle('pinned', pinned);
+  if (!pinned) {
     projectSection.style.removeProperty('--project-travel');
     projectSection.style.removeProperty('--project-shift');
     return;
   }
-  const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
+  rail.scrollLeft = 0;
   projectSection.style.setProperty('--project-travel', travel + 'px');
+  updateProjectScroll();
 }
 function updateProjectScroll() {
-  if (reduced.matches || innerWidth <= 720) return;
+  if (!projectSection.classList.contains('pinned')) return;
   const start = projectSection.offsetTop;
   const travel = Math.max(0, rail.scrollWidth - rail.clientWidth);
   const progress = Math.min(1, Math.max(0, (scrollY - start) / Math.max(1, travel)));
   projectSection.style.setProperty('--project-shift', (-travel * progress) + 'px');
 }
-new ResizeObserver(measureProjectScroll).observe(projectStage);
+new ResizeObserver(measureProjectScroll).observe(projectStage.firstElementChild);
 addEventListener('scroll', updateProjectScroll, { passive: true });
-addEventListener('resize', () => { measureProjectScroll(); updateProjectScroll(); });
-reduced.addEventListener('change', () => { measureProjectScroll(); updateProjectScroll(); });
+addEventListener('resize', measureProjectScroll);
+desktop.addEventListener('change', measureProjectScroll);
 measureProjectScroll();
-updateProjectScroll();
 
 $('#current-title').textContent = current?.title || 'Sin proyecto destacado';
 $('#progress').textContent = current?.progress || current?.description || '';
@@ -150,7 +164,7 @@ reduced.addEventListener('change', scheduleLayers);
 positionLayers();
 
 $('#share').onclick = async () => {
-  const url = 'https://rsgomez0526.github.io/portafolio/';
+  const url = 'https://rsgomez0526.github.io/SARUED/';
   try {
     await navigator.clipboard.writeText(url);
     $('#share-result').textContent = 'Enlace copiado.';
