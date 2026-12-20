@@ -47,9 +47,9 @@ function projectCard(project) {
   const body = element('div', '', 'card-body');
   const links = element('div', '', 'actions');
   body.append(element('small', project.status), element('h3', project.title), element('p', project.description));
-  if (project.id === featured) links.append(action('Ver avances ↓', '#en-marcha'));
-  if (project.url) links.append(action('Ver sitio ↗', project.url));
-  if (project.download && !project.repo) links.append(action('Descargar ↓', '#descargas'));
+  if (project.id === featured) links.append(action('Ver avances', '#en-marcha'));
+  if (project.url) links.append(action('Ver sitio', project.url));
+  if (project.download && !project.repo) links.append(action('Descargar', '#descargas'));
   if (links.childElementCount) body.append(links);
   card.append(cover(project), body);
   return card;
@@ -93,14 +93,14 @@ $('#current-title').textContent = current?.title || 'Sin proyecto destacado';
 $('#progress').textContent = current?.progress || current?.description || '';
 $('.next').hidden = !current?.next;
 $('#next-step').textContent = current?.next || '';
-if (current?.download) $('#current-actions').append(action('Ver descarga ↓', '#descargas'));
+if (current?.download) $('#current-actions').append(action('Ver descarga', '#descargas'));
 
 const available = projects.filter(project => project.download);
 for (const project of available) {
   const row = element('div', '', 'row');
   const description = element('div');
   description.append(element('h3', project.title), element('p', project.format));
-  const download = action('Descargar ↓', project.download, 'btn btn--secondary');
+  const download = action('Descargar', project.download, 'btn btn--secondary');
   download.setAttribute('aria-label', 'Descargar ' + project.title + ' · ' + project.format);
   row.append(description, download);
   $('#downloads').append(row);

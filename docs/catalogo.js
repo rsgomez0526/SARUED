@@ -53,8 +53,8 @@ window.catalogo = {
       "image": "",
       "repo": "",
       "url": "",
-      "download": "",
-      "format": "",
+      "download": "downloads/Songfy-Android.apk",
+      "format": "APK para Android",
       "progress": "Estoy definiendo la navegación principal y la forma de presentar las canciones en una pantalla pequeña.",
       "next": "Probar la búsqueda, la cola de reproducción y los controles con una mano."
     },
